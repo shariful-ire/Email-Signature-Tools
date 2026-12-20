@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProSign — Free Professional Email Signature Generator</title>
+  <meta name="description" content="Generate beautiful, click-ready, email-safe email signatures with custom logos, social icons, CTA buttons, and responsive layouts. Ready for Gmail, Outlook, and Apple Mail.">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --success: #10b981;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: var(--slate-800);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation / Brand Bar */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    }
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-free {
+      font-size: 10px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin-top: -1px;
+    }
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      color: var(--slate-700);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .creator-badge:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .creator-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px #d1fae5;
+    }
+
+    /* Main Workspace Layout */
+    .app-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      width: 100%;
+      flex: 1;
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Left Form Panel */
+    .form-panel {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .form-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafafa;
+    }
+    .form-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-text-sm {
+      background: none;
+      border: none;
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-text-sm:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .form-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+
+    /* Form Accordions / Sections */
+    .form-section {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: #ffffff;
+      transition: border-color 0.2s ease;
+    }
+    .form-section:focus-within {
+      border-color: #a5b4fc;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-700);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--slate-600);
+      pointer-events: none;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--slate-900);
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .has-icon input {
+      padding-left: 32px;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Style Pickers / Controls */
+    .color-presets {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      outline: 2px solid transparent;
+      transition: transform 0.15s, outline-color 0.15s;
+    }
+    .color-swatch:hover {
+      transform: scale(1.15);
+    }
+    .color-swatch.active {
+      outline-color: var(--slate-800);
+      transform: scale(1.1);
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid var(--slate-300);
+      border-radius: 50%;
+    }
+
+    /* Template Radio Buttons */
+    .template-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .template-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .template-card:hover {
+      background: #ffffff;
+      border-color: var(--slate-300);
+    }
+    .template-card.active {
+      background: #ffffff;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Toggle Switches */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+    .toggle-desc {
+      font-size: 11px;
+      color: var(--slate-600);
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--slate-300);
+      transition: .2s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px; width: 16px;
+      left: 3px; bottom: 3px;
+      background-color: white;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* Right Preview Panel */
+    .preview-panel {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .preview-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+    .preview-header {
+      background: #fafafa;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+    .mock-dot.red { background: #fca5a5; }
+    .mock-dot.yellow { background: #fde047; }
+    .mock-dot.green { background: #86efac; }
+    .preview-meta {
+      font-size: 12px;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    /* Email Simulation Container */
+    .email-viewport {
+      padding: 30px;
+      background: #ffffff;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .mock-email-body {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--slate-200);
+      user-select: none;
+    }
+
+    /* Signature Render Host */
+    .signature-render-wrap {
+      background: transparent;
+      padding: 4px 0;
+      overflow-x: auto;
+    }
+
+    /* Action Toolbar */
+    .actions-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-secondary:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+      color: var(--slate-900);
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Guidance Accordions */
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    .guide-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .step-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--slate-700);
+    }
+    .step-box strong {
+      display: block;
+      color: var(--slate-900);
+      margin-bottom: 2px;
+    }
+
+    /* Raw HTML Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .code-box {
+      width: 100%;
+      height: 280px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #334155;
+      resize: none;
+      line-height: 1.5;
+    }
+
+    /* Responsive Breakdown */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-panel {
+        position: static;
+      }
+      .form-body {
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-wrap { padding: 16px 12px 40px; }
+      .actions-bar { grid-template-columns: 1fr; }
+      .guide-steps { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .nav-container { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+<style id="cm-auto-fix">
+body > main.app-wrap > div.workspace-grid > section.preview-panel > div.preview-card > div.preview-header > div{color:#0f172a !important}
+tr > td:nth-of-type(3) > table > tbody > tr:nth-of-type(3) > td > a{color:#0f172a !important}
+tr > td:nth-of-type(3) > table > tbody > tr:nth-of-type(5) > td > a{color:#0f172a !important}
+tbody > tr > td > table > tbody > tr > td{color:#0f172a !important}
+@media (pointer:coarse){#btn-reset,#primary-color{min-height:44px}}
+</style></head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-group">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ProSign Studio <span class="badge-free">Ready for Gmail &amp; Outlook</span></h1>
+          <p class="brand-sub">Clean, click-ready HTML email signatures with no broken styles</p>
+        </div>
+      </a>
+
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="creator-badge" id="creator-link">
+        <span class="dot"></span>
+        <span>Built by <strong>Md Shariful Islam</strong></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main App Workspace -->
+  <main class="app-wrap">
+    <div class="workspace-grid">
+
+      <!-- LEFT: Form Editor Panel -->
+      <section class="form-panel" aria-label="Signature Details Form">
+        <div class="form-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Signature Details
+          </h2>
+          <button type="button" class="btn-text-sm" id="btn-reset" title="Reset all fields to default sample">Reset Data</button>
+        </div>
+
+        <div class="form-body">
+
+          <!-- 1. Layout & Styling -->
+          <div class="form-section">
+            <div class="section-title">
+              <span>🎨 Design &amp; Layout</span>
+            </div>
+            
+            <div class="form-group">
+              <label>Layout Style</label>
+              <div class="template-selector" id="template-options">
+                <div class="template-card active" data-tpl="classic">Classic Side</div>
+                <div class="template-card" data-tpl="modern">Modern Bar</div>
+                <div class="template-card" data-tpl="compact">Clean Minimal</div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="font-family">Email Safe Font</label>
+                <select id="font-family">
+                  <option value="Arial, Helvetica, sans-serif" selected="selected">Arial / Helvetica</option>
+                  <option value="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Segoe UI (Modern)</option>
+                  <option value="Trebuchet MS, Helvetica, sans-serif">Trebuchet MS</option>
+                  <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                  <option value="Georgia, serif">Georgia (Editorial)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Theme Accent</label>
+                <div class="color-presets">
+                  <div class="color-swatch active" style="background:#4f46e5" data-color="#4f46e5"></div>
+                  <div class="color-swatch" style="background:#0284c7" data-color="#0284c7"></div>
+                  <div class="color-swatch" style="background:#059669" data-color="#059669"></div>
+                  <div class="color-swatch" style="background:#e11d48" data-color="#e11d48"></div>
+                  <div class="color-swatch" style="background:#0f172a" data-color="#0f172a"></div>
+                  <input type="color" id="primary-color" value="#4f46e5" title="Pick custom color">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Logo / Profile Picture -->
+          <div class="form-section">
+            <div class="section-title">
+              <span>🖼️ Logo or Profile Photo</span>
+            </div>
+
+            <div class="form-group">
+              <label for="image-url">Image URL (Recommended for 100% Gmail / Outlook delivery)</label>
+              <div class="input-wrap has-icon">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <input type="url" id="image-url" placeholder="https://yourdomain.com/logo.png" value="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="file-upload">Or Upload Local Image</label>
+                <input type="file" id="file-upload" accept="image/png, image/jpeg, image/webp" style="padding: 6px; height: 38px;">
+              </div>
+              <div class="form-group">
+                <label for="avatar-shape">Image Shape</label>
+                <select id="avatar-shape">
+                  <option value="50%" selected="selected">Circle (Avatar)</option>
+                  <option value="10px">Rounded Corner</option>
+                  <option value="0px">Square (Logo)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Personal & Company Info -->
+          <div class="form-section">
+            <div class="section-title">
+              <span>👤 Personal &amp; Organization</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="field-name">Full Name *</label>
+                <input type="text" id="field-name" value="Md Shariful Islam" placeholder="e.g. Alex Morgan">
+              </div>
+              <div class="form-group">
+                <label for="field-pronouns">Pronouns (Optional)</label>
+                <input type="text" id="field-pronouns" value="(He/Him)" placeholder="e.g. (She/Her)">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="field-role">Job Title / Designation *</label>
+                <input type="text" id="field-role" value="Lead Software Architect" placeholder="e.g. Product Designer">
+              </div>
+              <div class="form-group">
+                <label for="field-company">Company / Institution *</label>
+                <input type="text" id="field-company" value="Clever Creator AI" placeholder="e.g. Acme Studio">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="field-email">Email Address *</label>
+                <input type="email" id="field-email" value="shariful.dev@example.com" placeholder="name@domain.com">
+              </div>
+              <div class="form-group">
+                <label for="field-phone">Phone / WhatsApp</label>
+                <input type="tel" id="field-phone" value="+880 1700 000000" placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="field-website">Website URL</label>
+                <input type="url" id="field-website" value="https://clevercreator.ai" placeholder="https://example.com">
+              </div>
+              <div class="form-group">
+                <label for="field-location">Location / Address</label>
+                <input type="text" id="field-location" value="Dhaka, Bangladesh" placeholder="City, Country">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Interactive Call to Action (CTA) Button -->
+          <div class="form-section">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">📅 Book a Meeting Button</div>
+                <div class="toggle-desc">Adds a click-worthy Calendly / meeting pill link</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cta-enabled" checked="checked">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="cta-fields" class="form-row-2" style="margin-top: 10px; display: grid;">
+              <div class="form-group">
+                <label for="cta-text">Button Label</label>
+                <input type="text" id="cta-text" value="Schedule a 15-min Call →">
+              </div>
+              <div class="form-group">
+                <label for="cta-url">Meeting / Booking Link</label>
+                <input type="url" id="cta-url" value="https://calendly.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Social Links -->
+          <div class="form-section">
+            <div class="section-title">
+              <span>🌐 Social Profiles (Leave empty to omit)</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="social-linkedin">LinkedIn Profile URL</label>
+                <input type="url" id="social-linkedin" value="https://linkedin.com/in/shariful" placeholder="https://linkedin.com/in/username">
+              </div>
+              <div class="form-group">
+                <label for="social-github">GitHub Profile URL</label>
+                <input type="url" id="social-github" value="https://github.com" placeholder="https://github.com/username">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="social-whatsapp">WhatsApp Direct Link</label>
+                <input type="url" id="social-whatsapp" value="https://wa.me/8801700000000" placeholder="https://wa.me/phone">
+              </div>
+              <div class="form-group">
+                <label for="social-twitter">X (Twitter) URL</label>
+                <input type="url" id="social-twitter" value="https://twitter.com" placeholder="https://x.com/username">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="social-facebook">Facebook Page / Profile</label>
+                <input type="url" id="social-facebook" placeholder="https://facebook.com/username">
+              </div>
+              <div class="form-group">
+                <label for="social-instagram">Instagram Profile</label>
+                <input type="url" id="social-instagram" placeholder="https://instagram.com/username">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT: Live Preview & Action Toolbar -->
+      <section class="preview-panel" aria-label="Live Email Signature Preview">
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <div class="mock-dots">
+              <div class="mock-dot red"></div>
+              <div class="mock-dot yellow"></div>
+              <div class="mock-dot green"></div>
+            </div>
+            <div class="preview-meta">Email Client Live Simulation</div>
+            <div style="font-size: 11px; font-weight:700; color: #10b981; text-transform:uppercase;">● Clean Render</div>
+          </div>
+
+          <div class="email-viewport">
+            <div class="mock-email-body">
+              Hi there,<br><br>
+              It was a pleasure speaking with you today. Please find the finalized project roadmap and technical specs attached. Let me know if you have any questions!<br><br>
+              Best regards,
+            </div>
+
+            <!-- THE SIGNATURE RENDER CONTAINER -->
+            <div class="signature-render-wrap" id="signature-container"><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial, Helvetica, sans-serif;border-collapse:collapse;line-height:1.4;background:transparent;max-width:520px;">
+  <tbody><tr>
+    <td style="vertical-align:middle;padding-right:18px;">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Md Shariful Islam" width="75" height="75" style="display:block;width:75px;height:75px;border-radius:50%;object-fit:cover;border:0;">
+    </td>
+    <td style="border-left:2px solid #4f46e5;padding:0;width:2px;font-size:1px;line-height:1px;">&nbsp;</td>
+    <td style="vertical-align:middle;padding-left:18px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tbody><tr>
+          <td style="font-size:17px;font-weight:800;color:#0f172a;line-height:22px;font-family:Arial, Helvetica, sans-serif;">
+            Md Shariful Islam <span style="font-size:11px;font-weight:normal;color:#64748b;">(He/Him)</span>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-size:13px;font-weight:600;color:#4f46e5;padding-bottom:8px;font-family:Arial, Helvetica, sans-serif;">
+            Lead Software Architect <span style="color:#cbd5e1;padding:0 2px;">•</span> <strong style="color:#1e293b;">Clever Creator AI</strong>
+          </td>
+        </tr>
+        
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:Arial, Helvetica, sans-serif;">
+                <span style="font-weight:bold;color:#4f46e5;">E:</span>&nbsp;<a href="mailto:shariful.dev@example.com" style="color:#0284c7;text-decoration:none;">shariful.dev@example.com</a>
+              </td>
+            </tr>
+          
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:Arial, Helvetica, sans-serif;">
+                <span style="font-weight:bold;color:#4f46e5;">P:</span>&nbsp;<a href="tel:+8801700000000" style="color:#475569;text-decoration:none;">+880 1700 000000</a>
+              </td>
+            </tr>
+          
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:Arial, Helvetica, sans-serif;">
+                <span style="font-weight:bold;color:#4f46e5;">W:</span>&nbsp;<a href="https://clevercreator.ai" target="_blank" style="color:#0284c7;text-decoration:none;">clevercreator.ai</a>
+              </td>
+            </tr>
+          
+            <tr>
+              <td style="font-size:12px;color:#64748b;line-height:18px;font-family:Arial, Helvetica, sans-serif;">
+                <span style="font-weight:bold;color:#4f46e5;">A:</span>&nbsp;Dhaka, Bangladesh
+              </td>
+            </tr>
+          
+        
+            <tr>
+              <td style="padding-top:12px;padding-bottom:0;">
+                <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tbody><tr>
+                    <td style="vertical-align:middle;">
+                      <a href="https://linkedin.com/in/shariful" target="_blank" style="display:inline-block;margin-right:8px;text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn" width="20" height="20" style="display:block;width:20px;height:20px;border:0;outline:none;"></a><a href="https://github.com" target="_blank" style="display:inline-block;margin-right:8px;text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/512/3291/3291695.png" alt="GitHub" width="20" height="20" style="display:block;width:20px;height:20px;border:0;outline:none;"></a><a href="https://wa.me/8801700000000" target="_blank" style="display:inline-block;margin-right:8px;text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="WhatsApp" width="20" height="20" style="display:block;width:20px;height:20px;border:0;outline:none;"></a><a href="https://twitter.com" target="_blank" style="display:inline-block;margin-right:8px;text-decoration:none;"><img src="https://cdn-icons-png.flaticon.com/512/5969/5969020.png" alt="X" width="20" height="20" style="display:block;width:20px;height:20px;border:0;outline:none;"></a>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+          
+        
+            <tr>
+              <td style="padding-top:14px;">
+                <a href="https://calendly.com" target="_blank" style="display:inline-block;padding:7px 14px;background-color:#4f46e5;color:#ffffff;font-size:12px;font-weight:bold;text-decoration:none;border-radius:6px;font-family:Arial, Helvetica, sans-serif;letter-spacing:0.02em;">
+                  Schedule a 15-min Call →
+                </a>
+              </td>
+            </tr>
+          
+      </tbody></table>
+    </td>
+  </tr>
+</tbody></table></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-bar">
+          <button type="button" class="btn-action btn-primary" id="btn-copy-rich">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Signature for Gmail / Outlook
+          </button>
+
+          <button type="button" class="btn-action btn-secondary" id="btn-view-html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            HTML Code
+          </button>
+
+          <button type="button" class="btn-action btn-secondary" id="btn-select-all">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h6v6"></path>
+              <path d="M9 21H3v-6"></path>
+              <path d="M21 3l-7 7"></path>
+              <path d="M3 21l7-7"></path>
+            </svg>
+            Select All
+          </button>
+        </div>
+
+        <!-- Installation Instructions -->
+        <div class="guide-card">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            How to use in 3 quick steps:
+          </h3>
+          <div class="guide-steps">
+            <div class="step-box">
+              <strong>1. Copy</strong>
+              Click the purple "Copy Signature" button above to copy formatted HTML.
+            </div>
+            <div class="step-box">
+              <strong>2. Open Settings</strong>
+              Go to Gmail (Settings → General → Signature) or Outlook Settings.
+            </div>
+            <div class="step-box">
+              <strong>3. Paste &amp; Save</strong>
+              Paste (Ctrl+V / Cmd+V) directly into the signature box and hit save!
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-msg">Signature copied to clipboard!</span>
+  </div>
+
+  <!-- Raw HTML Source Modal -->
+  <div class="modal-backdrop" id="html-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="font-size: 15px; font-weight:700;">Clean Email-Ready HTML Source</h3>
+        <button type="button" class="btn-text-sm" id="btn-close-modal" style="font-size: 18px; line-height: 1;">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">
+          Use this raw table markup for direct paste into email clients that support source code mode (e.g., Apple Mail, Thunderbird, or CRM templates).
+        </p>
+        <textarea class="code-box" id="raw-html-code" readonly=""></textarea>
+      </div>
+      <div style="padding: 14px 24px; border-top: 1px solid var(--slate-200); display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-action btn-secondary" style="height: 38px; padding: 0 14px; font-size: 13px;" id="btn-copy-raw-modal">Copy Raw Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      // Default State
+      const DEFAULT_STATE = {
+        template: 'classic',
+        font: 'Arial, Helvetica, sans-serif',
+        accentColor: '#4f46e5',
+        imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&h=240&q=80',
+        avatarShape: '50%',
+        name: 'Md Shariful Islam',
+        pronouns: '(He/Him)',
+        role: 'Lead Software Architect',
+        company: 'Clever Creator AI',
+        email: 'shariful.dev@example.com',
+        phone: '+880 1700 000000',
+        website: 'https://clevercreator.ai',
+        location: 'Dhaka, Bangladesh',
+        ctaEnabled: true,
+        ctaText: 'Schedule a 15-min Call →',
+        ctaUrl: 'https://calendly.com',
+        socials: {
+          linkedin: 'https://linkedin.com/in/shariful',
+          github: 'https://github.com',
+          whatsapp: 'https://wa.me/8801700000000',
+          twitter: 'https://twitter.com',
+          facebook: '',
+          instagram: ''
+        }
+      };
+
+      // Persistent Storage Key
+      const STORAGE_KEY = 'prosign_user_data_v2';
+
+      // Load state from localStorage or default
+      let state = Object.assign({}, DEFAULT_STATE);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = Object.assign({}, DEFAULT_STATE, JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn('Storage unavailable', e);
+      }
+
+      // UI Elements
+      const container = document.getElementById('signature-container');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+
+      // Inputs
+      const elFont = document.getElementById('font-family');
+      const elColor = document.getElementById('primary-color');
+      const elImageUrl = document.getElementById('image-url');
+      const elFileUpload = document.getElementById('file-upload');
+      const elShape = document.getElementById('avatar-shape');
+
+      const elName = document.getElementById('field-name');
+      const elPronouns = document.getElementById('field-pronouns');
+      const elRole = document.getElementById('field-role');
+      const elCompany = document.getElementById('field-company');
+      const elEmail = document.getElementById('field-email');
+      const elPhone = document.getElementById('field-phone');
+      const elWebsite = document.getElementById('field-website');
+      const elLocation = document.getElementById('field-location');
+
+      const elCtaToggle = document.getElementById('cta-enabled');
+      const elCtaText = document.getElementById('cta-text');
+      const elCtaUrl = document.getElementById('cta-url');
+      const elCtaFields = document.getElementById('cta-fields');
+
+      const elSocialLinkedin = document.getElementById('social-linkedin');
+      const elSocialGithub = document.getElementById('social-github');
+      const elSocialWhatsapp = document.getElementById('social-whatsapp');
+      const elSocialTwitter = document.getElementById('social-twitter');
+      const elSocialFacebook = document.getElementById('social-facebook');
+      const elSocialInstagram = document.getElementById('social-instagram');
+
+      // Sync form controls from state
+      function syncInputsFromState() {
+        elFont.value = state.font;
+        elColor.value = state.accentColor;
+        elImageUrl.value = state.imageUrl || '';
+        elShape.value = state.avatarShape;
+
+        elName.value = state.name;
+        elPronouns.value = state.pronouns || '';
+        elRole.value = state.role;
+        elCompany.value = state.company;
+        elEmail.value = state.email;
+        elPhone.value = state.phone;
+        elWebsite.value = state.website;
+        elLocation.value = state.location;
+
+        elCtaToggle.checked = Boolean(state.ctaEnabled);
+        elCtaText.value = state.ctaText;
+        elCtaUrl.value = state.ctaUrl;
+        elCtaFields.style.display = state.ctaEnabled ? 'grid' : 'none';
+
+        elSocialLinkedin.value = state.socials.linkedin || '';
+        elSocialGithub.value = state.socials.github || '';
+        elSocialWhatsapp.value = state.socials.whatsapp || '';
+        elSocialTwitter.value = state.socials.twitter || '';
+        elSocialFacebook.value = state.socials.facebook || '';
+        elSocialInstagram.value = state.socials.instagram || '';
+
+        // Template cards active state
+        document.querySelectorAll('.template-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.tpl === state.template);
+        });
+
+        // Color swatches active state
+        document.querySelectorAll('.color-swatch').forEach(sw => {
+          sw.classList.toggle('active', sw.dataset.color.toLowerCase() === state.accentColor.toLowerCase());
+        });
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Hosted CDN icons that render reliably across all email clients
+      // Using standard 32x32 bulletproof hosted icons with fallbacks
+      const SOCIAL_ICONS = {
+        linkedin: {
+          name: 'LinkedIn',
+          icon: 'https://cdn-icons-png.flaticon.com/512/3536/3536505.png'
+        },
+        github: {
+          name: 'GitHub',
+          icon: 'https://cdn-icons-png.flaticon.com/512/3291/3291695.png'
+        },
+        whatsapp: {
+          name: 'WhatsApp',
+          icon: 'https://cdn-icons-png.flaticon.com/512/3670/3670051.png'
+        },
+        twitter: {
+          name: 'X',
+          icon: 'https://cdn-icons-png.flaticon.com/512/5969/5969020.png'
+        },
+        facebook: {
+          name: 'Facebook',
+          icon: 'https://cdn-icons-png.flaticon.com/512/5968/5968764.png'
+        },
+        instagram: {
+          name: 'Instagram',
+          icon: 'https://cdn-icons-png.flaticon.com/512/3955/3955024.png'
+        }
+      };
+
+      // Email Safe Table Generator
+      function generateSignatureHTML(s) {
+        const font = s.font;
+        const color = s.accentColor;
+        const img = s.imageUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&h=240&q=80';
+        const borderRadius = s.avatarShape || '50%';
+
+        // Social Icons Row HTML
+        const activeSocials = Object.keys(s.socials || {})
+          .filter(k => s.socials[k] && s.socials[k].trim() !== '');
+
+        let socialRowHtml = '';
+        if (activeSocials.length > 0) {
+          const iconsHtml = activeSocials.map(k => {
+            const item = SOCIAL_ICONS[k];
+            const url = s.socials[k].trim();
+            return `<a href="${url}" target="_blank" style="display:inline-block;margin-right:8px;text-decoration:none;"><img src="${item.icon}" alt="${item.name}" width="20" height="20" style="display:block;width:20px;height:20px;border:0;outline:none;" /></a>`;
+          }).join('');
+
+          socialRowHtml = `
+            <tr>
+              <td style="padding-top:12px;padding-bottom:0;">
+                <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td style="vertical-align:middle;">
+                      ${iconsHtml}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          `;
+        }
+
+        // CTA Button HTML
+        let ctaHtml = '';
+        if (s.ctaEnabled && s.ctaText && s.ctaUrl) {
+          ctaHtml = `
+            <tr>
+              <td style="padding-top:14px;">
+                <a href="${s.ctaUrl}" target="_blank" style="display:inline-block;padding:7px 14px;background-color:${color};color:#ffffff;font-size:12px;font-weight:bold;text-decoration:none;border-radius:6px;font-family:${font};letter-spacing:0.02em;">
+                  ${s.ctaText}
+                </a>
+              </td>
+            </tr>
+          `;
+        }
+
+        // Contact info rows
+        let contactRows = '';
+        if (s.email) {
+          contactRows += `
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:${font};">
+                <span style="font-weight:bold;color:${color};">E:</span>&nbsp;<a href="mailto:${s.email}" style="color:#0284c7;text-decoration:none;">${s.email}</a>
+              </td>
+            </tr>
+          `;
+        }
+        if (s.phone) {
+          contactRows += `
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:${font};">
+                <span style="font-weight:bold;color:${color};">P:</span>&nbsp;<a href="tel:${s.phone.replace(/[^0-9+]/g, '')}" style="color:#475569;text-decoration:none;">${s.phone}</a>
+              </td>
+            </tr>
+          `;
+        }
+        if (s.website) {
+          const displayWeb = s.website.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+          contactRows += `
+            <tr>
+              <td style="font-size:12px;color:#475569;line-height:18px;font-family:${font};">
+                <span style="font-weight:bold;color:${color};">W:</span>&nbsp;<a href="${s.website}" target="_blank" style="color:#0284c7;text-decoration:none;">${displayWeb}</a>
+              </td>
+            </tr>
+          `;
+        }
+        if (s.location) {
+          contactRows += `
+            <tr>
+              <td style="font-size:12px;color:#64748b;line-height:18px;font-family:${font};">
+                <span style="font-weight:bold;color:${color};">A:</span>&nbsp;${s.location}
+              </td>
+            </tr>
+          `;
+        }
+
+        // Layout Variants
+        if (s.template === 'modern') {
+          // Top accent bar layout
+          return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};border-collapse:collapse;line-height:1.4;background:transparent;max-width:500px;">
+  <tr>
+    <td style="border-top:3px solid ${color};padding-top:14px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:top;padding-right:16px;">
+            <img src="${img}" alt="${s.name}" width="72" height="72" style="display:block;width:72px;height:72px;border-radius:${borderRadius};object-fit:cover;border:0;" />
+          </td>
+          <td style="vertical-align:top;">
+            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr>
+                <td style="font-size:18px;font-weight:800;color:#0f172a;line-height:22px;font-family:${font};">
+                  ${s.name} ${s.pronouns ? `<span style="font-size:12px;font-weight:normal;color:#64748b;">${s.pronouns}</span>` : ''}
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size:13px;font-weight:600;color:${color};padding-bottom:8px;font-family:${font};">
+                  ${s.role} <span style="color:#94a3b8;font-weight:normal;">|</span> <strong style="color:#1e293b;">${s.company}</strong>
+                </td>
+              </tr>
+              ${contactRows}
+              ${socialRowHtml}
+              ${ctaHtml}
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`.trim();
+
+        } else if (s.template === 'compact') {
+          // Clean minimal layout (Left vertical border)
+          return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};border-collapse:collapse;line-height:1.4;background:transparent;max-width:480px;">
+  <tr>
+    <td style="vertical-align:middle;padding-right:14px;">
+      <img src="${img}" alt="${s.name}" width="60" height="60" style="display:block;width:60px;height:60px;border-radius:${borderRadius};object-fit:cover;border:0;" />
+    </td>
+    <td style="border-left:3px solid ${color};padding-left:14px;vertical-align:middle;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="font-size:16px;font-weight:700;color:#0f172a;font-family:${font};line-height:20px;">
+            ${s.name} ${s.pronouns ? `<span style="font-size:11px;font-weight:normal;color:#64748b;">${s.pronouns}</span>` : ''}
+          </td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:${color};font-weight:600;padding-bottom:6px;font-family:${font};">
+            ${s.role} &bull; <span style="color:#0f172a;">${s.company}</span>
+          </td>
+        </tr>
+        ${contactRows}
+        ${socialRowHtml}
+        ${ctaHtml}
+      </table>
+    </td>
+  </tr>
+</table>`.trim();
+
+        } else {
+          // Classic Side Divider (HubSpot/WiseStamp standard)
+          return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:${font};border-collapse:collapse;line-height:1.4;background:transparent;max-width:520px;">
+  <tr>
+    <td style="vertical-align:middle;padding-right:18px;">
+      <img src="${img}" alt="${s.name}" width="75" height="75" style="display:block;width:75px;height:75px;border-radius:${borderRadius};object-fit:cover;border:0;" />
+    </td>
+    <td style="border-left:2px solid ${color};padding:0;width:2px;font-size:1px;line-height:1px;">&nbsp;</td>
+    <td style="vertical-align:middle;padding-left:18px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="font-size:17px;font-weight:800;color:#0f172a;line-height:22px;font-family:${font};">
+            ${s.name} ${s.pronouns ? `<span style="font-size:11px;font-weight:normal;color:#64748b;">${s.pronouns}</span>` : ''}
+          </td>
+        </tr>
+        <tr>
+          <td style="font-size:13px;font-weight:600;color:${color};padding-bottom:8px;font-family:${font};">
+            ${s.role} <span style="color:#cbd5e1;padding:0 2px;">•</span> <strong style="color:#1e293b;">${s.company}</strong>
+          </td>
+        </tr>
+        ${contactRows}
+        ${socialRowHtml}
+        ${ctaHtml}
+      </table>
+    </td>
+  </tr>
+</table>`.trim();
+        }
+      }
+
+      function render() {
+        const html = generateSignatureHTML(state);
+        container.innerHTML = html;
+        saveState();
+      }
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+      }
+
+      // Clipboard Copy (Rich Text + Plain Text for Email Clients)
+      async function copyFormattedSignature() {
+        const html = generateSignatureHTML(state);
+        const plainText = container.innerText || '';
+
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const htmlBlob = new Blob([html], { type: 'text/html' });
+            const textBlob = new Blob([plainText], { type: 'text/plain' });
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                'text/html': htmlBlob,
+                'text/plain': textBlob
+              })
+            ]);
+            showToast('✓ Copied! Paste directly into Gmail or Outlook.');
+          } else {
+            fallbackSelectAndCopy();
+          }
+        } catch (err) {
+          fallbackSelectAndCopy();
+        }
+      }
+
+      function fallbackSelectAndCopy() {
+        try {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(container);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand('copy');
+          selection.removeAllRanges();
+          showToast('✓ Copied! Paste directly into your email client.');
+        } catch (e) {
+          showToast('Please select the signature manually and press Ctrl+C');
+        }
+      }
+
+      // Event Listeners for Live Updates
+      elFont.addEventListener('change', e => { state.font = e.target.value; render(); });
+      elColor.addEventListener('input', e => {
+        state.accentColor = e.target.value;
+        document.querySelectorAll('.color-swatch').forEach(sw => sw.classList.remove('active'));
+        render();
+      });
+      elImageUrl.addEventListener('input', e => { state.imageUrl = e.target.value.trim(); render(); });
+      elShape.addEventListener('change', e => { state.avatarShape = e.target.value; render(); });
+
+      // Local file reader
+      elFileUpload.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.imageUrl = ev.target.result;
+          elImageUrl.value = '';
+          render();
+          showToast('Local image loaded into signature!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Text Fields
+      elName.addEventListener('input', e => { state.name = e.target.value; render(); });
+      elPronouns.addEventListener('input', e => { state.pronouns = e.target.value; render(); });
+      elRole.addEventListener('input', e => { state.role = e.target.value; render(); });
+      elCompany.addEventListener('input', e => { state.company = e.target.value; render(); });
+      elEmail.addEventListener('input', e => { state.email = e.target.value; render(); });
+      elPhone.addEventListener('input', e => { state.phone = e.target.value; render(); });
+      elWebsite.addEventListener('input', e => { state.website = e.target.value; render(); });
+      elLocation.addEventListener('input', e => { state.location = e.target.value; render(); });
+
+      // CTA fields
+      elCtaToggle.addEventListener('change', e => {
+        state.ctaEnabled = e.target.checked;
+        elCtaFields.style.display = state.ctaEnabled ? 'grid' : 'none';
+        render();
+      });
+      elCtaText.addEventListener('input', e => { state.ctaText = e.target.value; render(); });
+      elCtaUrl.addEventListener('input', e => { state.ctaUrl = e.target.value; render(); });
+
+      // Social Links
+      elSocialLinkedin.addEventListener('input', e => { state.socials.linkedin = e.target.value; render(); });
+      elSocialGithub.addEventListener('input', e => { state.socials.github = e.target.value; render(); });
+      elSocialWhatsapp.addEventListener('input', e => { state.socials.whatsapp = e.target.value; render(); });
+      elSocialTwitter.addEventListener('input', e => { state.socials.twitter = e.target.value; render(); });
+      elSocialFacebook.addEventListener('input', e => { state.socials.facebook = e.target.value; render(); });
+      elSocialInstagram.addEventListener('input', e => { state.socials.instagram = e.target.value; render(); });
+
+      // Template Picker
+      document.querySelectorAll('.template-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.template-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          state.template = card.dataset.tpl;
+          render();
+        });
+      });
+
+      // Preset Color Swatches
+      document.querySelectorAll('.color-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+          sw.classList.add('active');
+          state.accentColor = sw.dataset.color;
+          elColor.value = sw.dataset.color;
+          render();
+        });
+      });
+
+      // Reset
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        if (confirm('Reset signature details to sample data?')) {
+          state = Object.assign({}, DEFAULT_STATE);
+          saveState();
+          syncInputsFromState();
+          render();
+          showToast('Sample signature restored.');
+        }
+      });
+
+      // Copy Buttons
+      document.getElementById('btn-copy-rich').addEventListener('click', copyFormattedSignature);
+
+      document.getElementById('btn-select-all').addEventListener('click', () => {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(container);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        showToast('Signature selected. Press Ctrl+C / Cmd+C to copy.');
+      });
+
+      // Raw HTML Modal
+      const modal = document.getElementById('html-modal');
+      const rawCodeBox = document.getElementById('raw-html-code');
+
+      document.getElementById('btn-view-html').addEventListener('click', () => {
+        rawCodeBox.value = generateSignatureHTML(state);
+        modal.classList.add('open');
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+      document.getElementById('btn-copy-raw-modal').addEventListener('click', () => {
+        rawCodeBox.select();
+        document.execCommand('copy');
+        showToast('Raw HTML code copied!');
+        modal.classList.remove('open');
+      });
+
+      // Initialize
+      syncInputsFromState();
+      render();
+    })();
+  </script>
+<script>
+(function(){try{
+  var DEBOUNCE_MS = 400;
+  var syncTimer = null;
+
+  function findLabel(el){
+    try {
+      if (el.id) {
+        var l = document.querySelector('label[for="' + el.id + '"]');
+        if (l) return (l.textContent || '').trim();
+      }
+      var parent = el.closest('label');
+      if (parent) return (parent.textContent || '').trim();
+      // Walk back through siblings + ancestors for the nearest non-empty text node.
+      var node = el.previousSibling;
+      var hops = 0;
+      while (node && hops < 8) {
+        if (node.nodeType === 1) {
+          var t = (node.textContent || '').trim();
+          if (t.length > 0 && t.length < 80) return t;
+        } else if (node.nodeType === 3) {
+          var t2 = (node.textContent || '').trim();
+          if (t2.length > 0) return t2;
+        }
+        node = node.previousSibling;
+        hops++;
+      }
+      // Last resort: parent's text minus the input itself.
+      if (el.parentElement) {
+        var clone = el.parentElement.cloneNode(true);
+        var inputs = clone.querySelectorAll('input,textarea,select');
+        inputs.forEach(function(i){ i.remove(); });
+        return (clone.textContent || '').trim();
+      }
+    } catch (x) { /* ignore */ }
+    return '';
+  }
+
+  function inferType(input){
+    var existing = (input.getAttribute('type') || 'text').toLowerCase();
+    // Don't touch already-semantic types.
+    if (['date','time','datetime-local','month','week','email','tel','url','number','password','color','range','file','hidden','checkbox','radio','submit','button','image','reset'].indexOf(existing) !== -1) return null;
+    var label = findLabel(input).toLowerCase();
+    var placeholder = (input.placeholder || '').toLowerCase();
+    var name = (input.name || input.id || '').toLowerCase();
+    var hay = label + ' ' + placeholder + ' ' + name;
+    if (!hay.trim()) return null;
+    if (/\b(date|day|month|year|when|deadline|expires|start|end|due|issued|effective)\b/.test(hay)) return 'date';
+    if (/\b(phone|tel|mobile|cell|fax)\b/.test(hay)) return 'tel';
+    if (/\b(email|e-mail)\b/.test(hay)) return 'email';
+    if (/\b(url|website|web|link|http)\b/.test(hay)) return 'url';
+    if (/[$£€¥]|\b(amount|price|cost|total|rent|fee|salary|wage|payment|deposit|balance|qty|quantity|count|years?|age|number|#|no\.?)\b/.test(hay)) return 'number';
+    return null;
+  }
+
+  function upgradeInputs(){
+    var inputs = document.querySelectorAll('input');
+    Array.prototype.forEach.call(inputs, function(input){
+      var newType = inferType(input);
+      if (!newType) return;
+      try {
+        input.setAttribute('type', newType);
+        if (newType === 'number') {
+          if (/[$£€¥]|\b(amount|price|cost|total|rent|fee|salary|wage|payment|deposit|balance)\b/.test(findLabel(input).toLowerCase() + ' ' + (input.placeholder||'').toLowerCase())) {
+            if (!input.hasAttribute('step')) input.setAttribute('step', '0.01');
+            if (!input.hasAttribute('min')) input.setAttribute('min', '0');
+          }
+        }
+      } catch (x) { /* ignore */ }
+    });
+  }
+
+  function syncValueAttrs(){
+    // Mirror current DOM values into static attributes so a srcDoc re-render
+    // preserves user input. We do NOT mutate the source content directly —
+    // we let the parent grab document.body.outerHTML.
+    var inputs = document.querySelectorAll('input,textarea,select');
+    Array.prototype.forEach.call(inputs, function(el){
+      try {
+        var tag = el.tagName.toLowerCase();
+        if (tag === 'select') {
+          Array.prototype.forEach.call(el.options, function(opt){
+            if (opt.selected) opt.setAttribute('selected','selected');
+            else opt.removeAttribute('selected');
+          });
+        } else if (tag === 'textarea') {
+          el.textContent = el.value;
+        } else {
+          var t = (el.getAttribute('type') || 'text').toLowerCase();
+          if (t === 'checkbox' || t === 'radio') {
+            if (el.checked) el.setAttribute('checked','checked');
+            else el.removeAttribute('checked');
+          } else {
+            if (el.value !== '') el.setAttribute('value', el.value);
+            else el.removeAttribute('value');
+          }
+        }
+      } catch (x) { /* ignore */ }
+    });
+  }
+
+  function postBody(){
+    try {
+      syncValueAttrs();
+      var bodyHTML = document.body ? document.body.innerHTML : '';
+      parent.postMessage({type:'canvas-form-sync', bodyHTML: bodyHTML}, '*');
+    } catch (x) { /* ignore */ }
+  }
+
+  function scheduleSync(){
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(postBody, DEBOUNCE_MS);
+  }
+
+  function bindListeners(root){
+    var fields = (root || document).querySelectorAll('input,textarea,select');
+    Array.prototype.forEach.call(fields, function(el){
+      if (el.__cmBound) return;
+      el.__cmBound = true;
+      // Sync on blur (when user moves to next field) — this avoids reloading
+      // the iframe mid-typing, which would steal focus. Also sync on change
+      // for selects/checkboxes/dates where blur isn't the natural commit.
+      el.addEventListener('blur', scheduleSync);
+      el.addEventListener('change', scheduleSync);
+    });
+  }
+
+  // Allow the parent to request an immediate sync (e.g. before downloading).
+  window.addEventListener('message', function(e){
+    try {
+      if (e && e.data && e.data.type === 'canvas-form-sync-request') {
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+        postBody();
+      }
+    } catch (x) { /* ignore */ }
+  });
+
+  // Intercept the model's home-grown <button onclick="window.print()">
+  // and any direct window.print() calls — both forward to the parent so
+  // Canvas can run its real PDF export.
+  function interceptPrint(){
+    try {
+      window.print = function(){ try { parent.postMessage({type:'canvas-form-print'}, '*'); } catch(x){} };
+    } catch (x) { /* ignore */ }
+    document.addEventListener('click', function(e){
+      try {
+        var t = e.target;
+        while (t && t !== document.body) {
+          var onclick = t.getAttribute && t.getAttribute('onclick');
+          if (onclick && /window\.print\s*\(/.test(onclick)) {
+            e.preventDefault(); e.stopPropagation();
+            parent.postMessage({type:'canvas-form-print'}, '*');
+            return;
+          }
+          t = t.parentNode;
+        }
+      } catch (x) { /* ignore */ }
+    }, true);
+  }
+
+  function init(){
+    upgradeInputs();
+    bindListeners(document);
+    interceptPrint();
+    // Watch for dynamic content the model might inject.
+    try {
+      new MutationObserver(function(muts){
+        var anyNew = false;
+        muts.forEach(function(m){
+          if (m.addedNodes && m.addedNodes.length) anyNew = true;
+        });
+        if (anyNew) { upgradeInputs(); bindListeners(document); }
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (x) { /* ignore */ }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}catch(err){console.warn('[Canvas Form Sync]',err);}})();
+</script>
+<script>
+(function(){try{
+  // Letter at 96dpi = 816 x 1056 px. Match the PDF's 0.75in (72px) margins.
+  var PAGE_W = 816, PAGE_H = 1056, MARGIN = 72;
+  var CONTENT_H = PAGE_H - MARGIN * 2;  // printable height per page
+
+  function ensureStyle(){
+    if (document.getElementById('__cm_paged_style')) return;
+    var s = document.createElement('style');
+    s.id = '__cm_paged_style';
+    s.textContent =
+      'html{background:#e5e7eb !important;}'+
+      'body{background:transparent !important;margin:0 !important;}'+
+      // The body content becomes a stack of white sheets via a wrapper.
+      '#__cm_pages{padding:24px 0;display:flex;flex-direction:column;align-items:center;gap:24px;}'+
+      // max-width: a pane narrower than Letter shows a narrower sheet, never
+      // a horizontal scrollbar (owner report 2026-10-22).
+      '.__cm_sheet{position:relative;width:'+PAGE_W+'px;max-width:100%;min-height:'+PAGE_H+'px;'+
+        'background:#ffffff;box-shadow:0 2px 12px rgba(15,23,42,0.18);'+
+        'border-radius:2px;box-sizing:border-box;overflow:hidden;}'+
+      '.__cm_pagenum{position:absolute;bottom:24px;left:0;right:0;text-align:center;'+
+        'font:9pt Arial,Helvetica,sans-serif;color:#9ca3af;}';
+    document.head.appendChild(s);
+  }
+
+  // Single-sheet mode: we don't physically slice the DOM across sheets (that
+  // would reflow the document and fight the model's CSS). Instead we render the
+  // whole document inside ONE tall sheet of page-width, and overlay horizontal
+  // page separators + numbers at each CONTENT_H interval. This keeps the
+  // document's own layout intact while giving the paged look + page count.
+  var wrapped = false;
+  function wrap(){
+    if (wrapped) return;
+    var kids = [], n = document.body.childNodes.length, i;
+    for (i = 0; i < n; i++) kids.push(document.body.childNodes[i]);
+    var pages = document.createElement('div'); pages.id = '__cm_pages';
+    var sheet = document.createElement('div'); sheet.className = '__cm_sheet';
+    sheet.id = '__cm_sheet';
+    sheet.style.padding = 'min(' + MARGIN + 'px, 6vw)';
+    kids.forEach(function(k){ if(k.id!=='__cm_pages') sheet.appendChild(k); });
+    pages.appendChild(sheet);
+    document.body.appendChild(pages);
+    wrapped = true;
+  }
+
+  function paint(){
+    var sheet = document.getElementById('__cm_sheet');
+    if (!sheet) return;
+    // remove old separators/labels
+    Array.prototype.forEach.call(sheet.querySelectorAll('.__cm_sep,.__cm_pagenum'), function(e){e.remove();});
+    // Measure the REAL content height: reset the minHeight set by the
+    // previous paint first. scrollHeight otherwise includes it, and since
+    // PAGE_H > CONTENT_H (margins) each repaint computed
+    // ceil(prevPages * PAGE_H / CONTENT_H) — a geometric ratchet that ran
+    // every document up to the 500-page cap ("Page 2 of 500").
+    sheet.style.minHeight = '0px';
+    var contentH = sheet.scrollHeight - MARGIN * 2;
+    // Hard cap: a real document is never 500+ pages. A runaway scrollHeight
+    // (e.g. nested 100vh content) must not spin the loop or print "of 36792".
+    var pageCount = Math.min(500, Math.max(1, Math.ceil(contentH / CONTENT_H)));
+    // grow the sheet to a whole number of pages so the last page looks full
+    sheet.style.minHeight = (pageCount * PAGE_H) + 'px';
+    for (var p = 1; p <= pageCount; p++){
+      var label = document.createElement('div');
+      label.className = '__cm_pagenum';
+      label.style.position = 'absolute';
+      label.style.top = (p * PAGE_H - 24) + 'px';
+      label.textContent = 'Page ' + p + ' of ' + pageCount;
+      sheet.appendChild(label);
+      if (p < pageCount){
+        var sep = document.createElement('div');
+        sep.className = '__cm_sep';
+        sep.style.cssText = 'position:absolute;left:0;right:0;top:'+(p*PAGE_H)+
+          'px;border-top:1px dashed #cbd5e1;pointer-events:none;';
+        sheet.appendChild(sep);
+      }
+    }
+    parent.postMessage({type:'canvas-page-count', pages: pageCount}, '*');
+  }
+
+  var raf = null;
+  function schedule(){ if(raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ paint(); }); }
+
+  // Bail out if this isn't a flowing document — a slide DECK (full-viewport
+  // <section> slides with min-height:100vh) makes scrollHeight explode into
+  // millions of px → an absurd "Page 1909 of 36792" and a blank sheet. Decks
+  // render via the slide-view component, not here; this is a belt-and-braces
+  // guard in case a deck ever reaches this script (e.g. a mis-typed artifact).
+  function looksLikeDeck(){
+    try {
+      var secs = document.querySelectorAll('section');
+      if (secs.length >= 2) {
+        for (var i = 0; i < secs.length; i++){
+          var cs = getComputedStyle(secs[i]);
+          if (parseInt(cs.minHeight) >= 600 || parseInt(cs.height) >= 600) return true;
+        }
+      }
+    } catch(x){}
+    return false;
+  }
+
+  function init(){
+    if (looksLikeDeck()) return;  // not a paginated document
+    ensureStyle();
+    wrap();
+    paint();
+    try {
+      new ResizeObserver(schedule).observe(document.getElementById('__cm_sheet'));
+    } catch(x){ window.addEventListener('resize', schedule); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}catch(err){console.warn('[Canvas Paged Preview]',err);}})();
+</script>
+<script>
+(function(){try{
+  document.addEventListener('dblclick',function(e){
+    try{
+      // Ignore double-clicks on links/buttons/inputs so normal interactions
+      // (following a link, focusing a field) still work in the preview.
+      var t=e.target;
+      while(t&&t!==document.body){
+        var tag=(t.tagName||'').toLowerCase();
+        if(tag==='a'||tag==='button'||tag==='input'||tag==='textarea'||tag==='select')return;
+        t=t.parentElement;
+      }
+      parent.postMessage({type:'canvas-request-edit'},'*');
+    }catch(x){}
+  });
+}catch(err){/* never break the artifact */}})();
+</script>
+</body>
+</html>
